@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 import java.util.Locale;
 
@@ -10,7 +11,7 @@ public class Main {
         int m;
         long W;
 
-        // Read valid stack limits
+        // Read stack limits
         while (true) {
 
             System.out.print("Enter maximum wagon count (m): ");
@@ -142,8 +143,6 @@ public class Main {
                             station.fail("SHOW takes no arguments.");
                             break;
                         }
-
-                        System.out.println(station.display());
                         break;
 
                     case "HELP":
@@ -158,14 +157,33 @@ public class Main {
 
                     case "COMPRESS":
 
-                        if (parts.length != 1) {
-                            station.fail("COMPRESS takes no arguments.");
-                            break;
-                        }
+                        if (parts.length == 1) {
 
-                        System.out.println(
-                            "Huffman compression will be implemented in Phase 3."
-                        );
+                            String report = station.getEvents();
+
+                            try {
+                                compressReport(report);
+                            } catch (IllegalArgumentException e) {
+                                System.out.println("ERROR: " + e.getMessage());
+                            }
+
+                        } else if (parts.length == 3
+                                && parts[1].equalsIgnoreCase("SAMPLE")) {
+
+                            String sample = parts[2];
+
+                            try {
+                                compressReport(sample);
+                            } catch (IllegalArgumentException e) {
+                                System.out.println("ERROR: " + e.getMessage());
+                            }
+
+                        } else {
+
+                            station.fail(
+                                    "Syntax: COMPRESS or COMPRESS SAMPLE <text>"
+                            );
+                        }
 
                         break;
 
@@ -191,11 +209,43 @@ public class Main {
             } catch (NumberFormatException e) {
 
                 station.fail("ID and weight must be valid integers.");
+
+            } catch (IllegalArgumentException e) {
+
+                station.fail(e.getMessage());
             }
         }
 
         scanner.close();
     }
+
+
+    // Compress and display a report
+    public static void compressReport(String report) {
+
+        System.out.println("\nOriginal report: " + report);
+
+        Huffman huffman = new Huffman(report);
+
+        huffman.printTree();
+
+        huffman.printCodes();
+
+        String encoded = huffman.encode(report);
+
+        String decoded = huffman.decode(encoded);
+
+        System.out.println("\nEncoded: " + encoded);
+
+        System.out.println("Decoded: " + decoded);
+
+        System.out.println(
+                "Verification: " + huffman.verify(report, encoded)
+        );
+
+        huffman.printCompressionStats(report, encoded);
+    }
+
 
     // Display available commands
     public static void printHelp() {
@@ -208,7 +258,8 @@ public class Main {
         System.out.println("DEQ               : Remove output wagon");
         System.out.println("FIND <id>         : Search for a wagon");
         System.out.println("SHOW              : Display station status");
-        System.out.println("COMPRESS          : Huffman compression (Phase 3)");
+        System.out.println("COMPRESS          : Compress station events");
+        System.out.println("COMPRESS SAMPLE <text> : Test Huffman with sample");
         System.out.println("HELP              : Show commands");
         System.out.println("EXIT              : Close the station");
         System.out.println("------------------------------");
