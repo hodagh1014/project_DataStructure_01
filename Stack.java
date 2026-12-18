@@ -1,12 +1,10 @@
-
 public class Stack {
-
     LinkedList list;
-    int currentWeight;
+    long currentWeight;
     int maxCount;
-    int maxWeight;
+    long maxWeight;
 
-    public Stack(int maxCount, int maxWeight) {
+    public Stack(int maxCount, long maxWeight) {
         list = new LinkedList();
         currentWeight = 0;
         this.maxCount = maxCount;
@@ -14,33 +12,35 @@ public class Stack {
     }
 
     // Check capacity before PUSH - O(1)
-    public boolean canPush(WagonNode node) {
-
-        if (node == null) return false;
-
-        if (list.getSize() >= maxCount) return false;
-
-        if (currentWeight + node.weight > maxWeight) {
-            return false;
+    public String checkPush(WagonNode node) {
+        if (node == null) {
+            return "No wagon available.";
         }
 
-        return true;
+        if (list.getSize() >= maxCount) {
+            return "Stack count limit exceeded.";
+        }
+
+        if (currentWeight + node.weight > maxWeight) {
+            return "Stack weight limit exceeded.";
+        }
+
+        return "OK";
     }
 
     // PUSH - O(1)
     public boolean push(WagonNode node) {
-
-        if (!canPush(node)) return false;
+        if (!checkPush(node).equals("OK")) {
+            return false;
+        }
 
         list.addFirst(node);
         currentWeight += node.weight;
-
         return true;
     }
 
     // POP - O(1)
     public WagonNode pop() {
-
         WagonNode node = list.removeFirst();
 
         if (node != null) {
@@ -62,5 +62,12 @@ public class Stack {
     public int size() {
         return list.getSize();
     }
-}
 
+    public long getRemainingWeight() {
+        return maxWeight - currentWeight;
+    }
+
+    public int getRemainingCount() {
+        return maxCount - list.getSize();
+    }
+}
