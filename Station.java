@@ -170,40 +170,47 @@ public class Station {
     }
 
     // DISPLAY - O(n)
+    
     public String display() {
 
-        StringBuilder result = new StringBuilder();
+       StringBuilder result = new StringBuilder();
 
-        result.append("\n========== STATION STATUS ==========\n");
+       result.append("\n========== STATION STATUS ==========\n");
 
-        result.append("INPUT QUEUE (front -> rear): ");
-        result.append(showQueue(inputQueue));
+       result.append("INPUT QUEUE (front -> rear): ");
+       result.append(showQueue(inputQueue));
 
-        result.append("\nSTACK (top -> bottom): ");
-        result.append(showStack());
+       result.append("\nInput queue count: ")
+          .append(inputQueue.size());
 
-        result.append("\nOUTPUT QUEUE (front -> rear): ");
-        result.append(showQueue(outputQueue));
+       result.append("\nSTACK (top -> bottom): ");
+       result.append(showStack());
 
-        result.append("\n\nStack count: ")
-              .append(siding.size())
-              .append(" / ")
-              .append(siding.maxCount);
+       result.append("\nStack count: ")
+          .append(siding.size())
+          .append(" / ")
+          .append(siding.maxCount);
 
-        result.append("\nStack weight: ")
-              .append(siding.currentWeight)
-              .append(" / ")
-              .append(siding.maxWeight);
+       result.append("\nStack weight: ")
+          .append(siding.currentWeight)
+          .append(" / ")
+          .append(siding.maxWeight);
 
-        result.append("\nRemaining count capacity: ")
-              .append(siding.getRemainingCount());
+       result.append("\nRemaining count capacity: ")
+          .append(siding.getRemainingCount());
 
-        result.append("\nRemaining weight capacity: ")
-              .append(siding.getRemainingWeight());
+       result.append("\nRemaining weight capacity: ")
+          .append(siding.getRemainingWeight());
 
-        result.append("\n====================================");
+       result.append("\nOUTPUT QUEUE (front -> rear): ");
+       result.append(showQueue(outputQueue));
 
-        return result.toString();
+       result.append("\nOutput queue count: ")
+          .append(outputQueue.size());
+
+       result.append("\n====================================");
+
+       return result.toString();
     }
 
     private String showQueue(Queue queue) {
